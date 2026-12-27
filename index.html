@@ -336,8 +336,8 @@
                 }
             );
 
-            //on first render with initial location no options will be shown
-            renderLocationOptions(query = "", forceDisplayNone = initialLocation);
+            //pripravit seznam lokaci, ale nerozbalovat ho; otevre se az po kliknuti nebo psani do pole
+            renderLocationOptions("", true);
         }
 
         //render month calendar for given location
@@ -430,7 +430,15 @@
             }
             window.history.replaceState({}, '', url);
         }
-        
+
+        // po pulnoci stranku obnovit, aby se zobrazil aktualni den/mesic a nacetl pripadne novy rozpis
+        // (dulezite hlavne v rezimu kiosk, kde stranka zustava otevrena trvale)
+        const loadedDay = new Date().toDateString();
+        setInterval(() => {
+            if (new Date().toDateString() !== loadedDay) {
+                window.location.reload();
+            }
+        }, 60 * 1000);
     </script>
     <!-- 100% privacy-first analytics -->
     <script async src="https://scripts.simpleanalyticscdn.com/latest.js"></script>
