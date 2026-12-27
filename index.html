@@ -221,7 +221,7 @@
         const isKioskMode = urlParams.get('kiosk'); //hide header?
         const initialLocation = urlParams.get('location'); //pre-set location in URL
 
-        fetch('waste_schedule.csv')
+        fetch('waste_schedule.csv', { cache: 'no-cache' }) // vzdy overit u serveru, zda neni novy rozpis
             .then(response => response.text())
             .then(csv => {
                 parseCSV(csv);
