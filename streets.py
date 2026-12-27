@@ -140,6 +140,7 @@ all_streets = {
         'Ve Vilách',
         'Ve Višňovce',
         'Vichrova',
+        'Vodákova',
         'Vojáčkova',
         'Vojanova',
         'V Olších',
@@ -152,7 +153,7 @@ all_streets = {
         'Za Labem',
         'Zámecká',
         'Zámek',
-        'Za Pávem'
+        'Za Pávem',
         'Za Zámkem',
         'Žižkova'
     ]
@@ -164,28 +165,68 @@ oblasti = {
         'Byšičky',
         'Řehačka',
         'Litol',
-
-
+        'Ke Karlovu',
+        'K Závodišti (křížení Ke Karlovu)',
+    ],
+    'Oblast B': [
+        'Alešova',
+        'Blahoslavova',
+        'Brandlova',
+        'Braunova',
+        'Cihelna',
+        'Čapkova',
+        'Čechova',
+        'Čelakovského',
+        'Dvorecká',
+        'Dvořákova',
+        'Fibichova',
+        'Havlíčkovo náměstí',
+        'Janulova',
+        'K bažantnici',
+        'Kaprova',
+        'Ke Kovoně',
+        'Ke Střelnici',
+        'Kpt. Jaroše',
+        'Kupkova',
+        'Máchova',
+        'Masarykova',
+        'Muchova',
+        'Na Rybníčku',
+        'Náměstí B. Hrozného',
+        'Příčná',
+        'Raisova',
+        'Riegrova',
+        'Sojovická',
+        'Stržiště',
+        'Tyršova',
+        'U Braňky',
+        'U Cihelny',
+        'U křížku',
+        'V Olších',
+        'V Polích',
+        'Vodákova',
+        'Vojanova',
+        'Za Zámkem',
     ]
-
 }
-oblasti['Oblast B'] = [street for street in all_streets['Lysa'] if street not in oblasti['Oblast A']]
-
 
 mistni_casti = ['Litol', 'Byšičky', 'Karlov', 'Dvorce', 'Řehačka']
 
+oblasti['Oblast C'] = [street for street in all_streets['Lysa'] + mistni_casti
+                       if street not in oblasti['Oblast A'] + oblasti['Oblast B']]
+# Namesti B. Hrozneho: spodni cast v oblasti B, vrchni cast v oblasti C
+oblasti['Oblast C'].append('Náměstí B. Hrozného')
+
 #jednotlive lokace, ktere se svazi ve stejny den
-#svoz plastu
+#svoz plastu (pondeli, utery, streda)
 lysa_lokace_plast_0 = oblasti['Oblast A']
 lysa_lokace_plast_1 = oblasti['Oblast B']
+lysa_lokace_plast_2 = oblasti['Oblast C']
 
-#svoz papiru
+#svoz papiru (pondeli, utery, streda)
 lysa_lokace_papir_0 = oblasti['Oblast A']
 lysa_lokace_papir_1 = oblasti['Oblast B']
-
-#svoz bio
-lysa_lokace_bio_0 = oblasti['Oblast A']
-lysa_lokace_bio_1 = oblasti['Oblast B']
+lysa_lokace_papir_2 = oblasti['Oblast C']
 
 #svoz smesneho odpadu, cislo v nazvu je poradi v jakem je mnozina lokaci v letacku
 #sude utery
@@ -235,6 +276,7 @@ lysa_lokace_smes_0 = [
     'V Olších',
     'V Polích',
     'Ve Skále',
+    'Vodákova',
     'Vojanova',
     'Za Zámkem',
     'Zámecká',
@@ -252,6 +294,7 @@ lysa_lokace_smes_1 = [
     'Lipová',
     'Mladá',
     'Na Mlíčníku',
+    'Na Výsluní',
     'Okrsek',
     'Poděbradova',
     'Průmyslová',

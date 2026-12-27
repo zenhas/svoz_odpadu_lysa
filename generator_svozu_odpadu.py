@@ -4,8 +4,9 @@ import calendar_generator
 from lokace_svozu import *
 from streets import *
 
-date_start = datetime(2026, 1, 1)
-date_end = datetime(2027, 1, 1)
+# od prosince 2026, aby kalendare obsahovaly i prelom roku (svozy 29. 12. a 30. 12. 2026)
+date_start = datetime(2026, 12, 1)
+date_end = datetime(2028, 1, 1)
 
 
 def main():

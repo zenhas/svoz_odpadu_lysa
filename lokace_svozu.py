@@ -40,20 +40,36 @@ lokace_svozu_plast = [
 # každý lichý týden ve středu
 # V zimních měsících svoz probíhá jen při vhodných klimatických podmínkách (pokud nemrzne).
 lokace_svozu_bio = [
-    LokaceSvozu(lambda date: date.isocalendar().week % 2 != 0 and date.weekday() == 2 and date > datetime(2025,9,1), all_streets['Lysa']),
-    LokaceSvozu(lambda date: date.isocalendar().week % 2 != 0 and date.weekday() == 2 and date > datetime(2025,9,1), mistni_casti)
+    LokaceSvozu(lambda date: date.isocalendar().week % 2 != 0 and date.weekday() == 2, all_streets['Lysa']),
+    LokaceSvozu(lambda date: date.isocalendar().week % 2 != 0 and date.weekday() == 2, mistni_casti)
 ]
 
-# každý první lichý týden v měsíci, úterý a středa
+# Plast a papir od 2027: kazdy ctvrty (lichy) tyden, pondeli oblast A, utery oblast B, streda oblast C.
+# Na prelomu roku 2026/2027 jsou dva liche tydny po sobe (53. tyden 2026 plast, 1. tyden 2027 papir),
+# proto je v roce 2027 papir v tydnech %4 == 1 a plast v tydnech %4 == 3.
+# Svozy do konce roku 2026 zustavaji podle puvodniho rozpisu: utery oblast A, streda zbytek mesta (B + C).
+ZMENA_ROKU = datetime(2027, 1, 1)
+# ulice, ktere se od 2027 presunuly do oblasti A; do konce 2026 se svazely ve stredu
+presun_do_oblasti_A = ['Ke Karlovu', 'K Závodišti (křížení Ke Karlovu)']
+
 lokace_svozu_plast = [
-    LokaceSvozu(lambda date: date.isocalendar().week % 4 == 1 and date.weekday() == 1 and date > datetime(2025,10,1), lysa_lokace_plast_0),
-    LokaceSvozu(lambda date: date.isocalendar().week % 4 == 1 and date.weekday() == 2 and date > datetime(2025,10,1), lysa_lokace_plast_1)
+    # do konce roku 2026 (posledni svozy 29. a 30. 12. 2026)
+    LokaceSvozu(lambda date: date.isocalendar().week % 4 == 1 and date.weekday() == 1 and date < ZMENA_ROKU, [s for s in lysa_lokace_plast_0 if s not in presun_do_oblasti_A]),
+    LokaceSvozu(lambda date: date.isocalendar().week % 4 == 1 and date.weekday() == 2 and date < ZMENA_ROKU, lysa_lokace_plast_1 + lysa_lokace_plast_2 + presun_do_oblasti_A),
+    # od roku 2027
+    LokaceSvozu(lambda date: date.isocalendar().week % 4 == 3 and date.weekday() == 0 and date >= ZMENA_ROKU, lysa_lokace_plast_0),
+    LokaceSvozu(lambda date: date.isocalendar().week % 4 == 3 and date.weekday() == 1 and date >= ZMENA_ROKU, lysa_lokace_plast_1),
+    LokaceSvozu(lambda date: date.isocalendar().week % 4 == 3 and date.weekday() == 2 and date >= ZMENA_ROKU, lysa_lokace_plast_2)
 ]
 
-# každý druhý lichý týden v měsíci, úterý a středa
 lokace_svozu_papir = [
-    LokaceSvozu(lambda date: date.isocalendar().week % 4 == 3 and date.weekday() == 1 and date > datetime(2025,10,1), lysa_lokace_papir_0),
-    LokaceSvozu(lambda date: date.isocalendar().week % 4 == 3 and date.weekday() == 2 and date > datetime(2025,10,1), lysa_lokace_papir_1)
+    # do konce roku 2026
+    LokaceSvozu(lambda date: date.isocalendar().week % 4 == 3 and date.weekday() == 1 and date < ZMENA_ROKU, [s for s in lysa_lokace_papir_0 if s not in presun_do_oblasti_A]),
+    LokaceSvozu(lambda date: date.isocalendar().week % 4 == 3 and date.weekday() == 2 and date < ZMENA_ROKU, lysa_lokace_papir_1 + lysa_lokace_papir_2 + presun_do_oblasti_A),
+    # od roku 2027 (prvni svoz 4., 5. a 6. 1. 2027)
+    LokaceSvozu(lambda date: date.isocalendar().week % 4 == 1 and date.weekday() == 0 and date >= ZMENA_ROKU, lysa_lokace_papir_0),
+    LokaceSvozu(lambda date: date.isocalendar().week % 4 == 1 and date.weekday() == 1 and date >= ZMENA_ROKU, lysa_lokace_papir_1),
+    LokaceSvozu(lambda date: date.isocalendar().week % 4 == 1 and date.weekday() == 2 and date >= ZMENA_ROKU, lysa_lokace_papir_2)
 ]
 
 # každý sudý týden v měsíci, úterý až pátek
