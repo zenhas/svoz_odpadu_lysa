@@ -26,6 +26,24 @@ Soubor `ics` lze importovat do Google kalendáře a pravděpodobně i dalších 
 
 Soubor `csv` slouží primárně jako zdroj dat pro link:index.html[index.html] dostupný z https://www.zhleatherworks.cz/waste_calendar/
 
+== Generování a kontrola kalendářů
+
+Kalendáře a `csv` se vygenerují skriptem link:generator_svozu_odpadu.py[`generator_svozu_odpadu.py`]. Rozdělení ulic do oblastí je v link:streets.py[`streets.py`], pravidla svozu (dny, týdny, období platnosti) v link:lokace_svozu.py[`lokace_svozu.py`].
+
+[source,bash]
+----
+python3 generator_svozu_odpadu.py
+----
+
+Správnost vygenerovaných kalendářů ověřuje link:test_kalendare.py[`test_kalendare.py`]. Test má vlastní, ručně přepsaný rozpis svozu podle materiálů města (nezávislý na `streets.py`) a pro každou ulici porovná termíny v `calendars/*.ics` s očekávanými. Kontroluje jen období platnosti aktuálního rozpisu (proměnné `OD` a `DO`). Chybí-li kalendář pro některou ulici z rozpisu nebo nesedí-li termíny, vypíše rozdíly a skončí s návratovým kódem 1.
+
+[source,bash]
+----
+python3 test_kalendare.py
+----
+
+Při změně rozpisu je potřeba upravit `streets.py` a `lokace_svozu.py`, kalendáře přegenerovat a v `test_kalendare.py` aktualizovat seznamy ulic, období `OD`/`DO` a pravidla ve funkci `expected()`.
+
 == Import ics do Google kalendáře
 
 === Včetně synchronizace a notifikace v mobilu
@@ -43,6 +61,12 @@ Zdrojová data se nachází v link:resources/[resources/]. Jsou to informace z w
 === Změny svozu
 
 * 2025-09-29 úvodní verze pro Lysou nad Labem
+* 2026-12-27 aktualizace pro rok 2027 podle link:resources/20261227%20-%20Listy%2012-2026.jpg[Listů Lysá nad Labem 12/2026] a https://www.mestolysa.cz/cs/aktuality/svoz-odpadu-v-roce-2027-u-rodinnych-domu.html[webu města]
+** papír a plast se od ledna 2027 sváží ve třech dnech: pondělí oblast A (Litol, Dvorce, Byšičky, Řehačka, Ke Karlovu, K Závodišti), úterý oblast B (jihozápadní část města), středa oblast C (ostatní ulice)
+** v roce 2027 se prohazuje pořadí plastu a papíru (na přelomu roku jsou dva liché týdny po sobě: 29. a 30. 12. 2026 plast podle původního rozpisu, 4.–6. 1. 2027 papír podle nového)
+** náměstí B. Hrozného má papír a plast v úterý (spodní část) i ve středu (vrchní část)
+** doplněny ulice Vodákova, Za Pávem a Za Zámkem, ulice Na Výsluní zařazena do středečního svozu směsného odpadu
+** směsný odpad (sudé týdny, úterý až pátek) a bioodpad (liché středy) beze změny; kalendáře pokrývají období od 1. 12. 2026 do 31. 12. 2027
 
 == Licence
 

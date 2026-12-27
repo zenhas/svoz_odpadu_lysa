@@ -1,5 +1,5 @@
 """Nezavisly test vygenerovanych kalendaru: ocekavane terminy z aktualniho rozpisu svozu
-(Listy Lysa nad Labem 12/2026, docs/2027_svoz.jpg a web mesta
+(Listy Lysa nad Labem 12/2026, resources/20261227 - Listy 12-2026.jpg a web mesta
 https://www.mestolysa.cz/cs/aktuality/svoz-odpadu-v-roce-2027-u-rodinnych-domu.html, prepis rucne) vs. .ics v adresari calendars/.
 Kontroluji se jen terminy od zacatku platnosti rozpisu (OD); starsi terminy v kalendarich se ignoruji.
 Pri zmene rozpisu upravte seznamy ulic, OD/DO a pravidla v expected().
